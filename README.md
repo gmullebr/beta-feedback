@@ -98,6 +98,18 @@ so pasting first would take the door down until the header exists.
 5. Post a test report with a picture. The door creates the Drive folder
    `Walrus Club Beta Feedback screenshots` on the first upload; there is nothing to make by hand.
 
+### Pausing the door
+
+The door can be paused without taking it down. While paused it answers every request with
+"Feedback is paused for now." before it opens the Sheet or Drive, so nothing is read or written,
+and the page shows that line.
+
+- **Pause:** Project Settings → Script Properties → add (or edit) `PAUSED` with the value `true`.
+- **Reopen:** set `PAUSED` to `false`, or delete it. It works on the next request, at the same URL.
+
+Neither needs a new deployment. Only the first time, the version of `Code.gs` that knows the switch
+has to be pasted and deployed as a new version, as in "The one non-obvious rule".
+
 ## Setup, GitHub side
 
 ```bash

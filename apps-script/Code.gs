@@ -41,6 +41,19 @@ var DEVICES = ['iPhone', 'iPad', 'Android', 'Mac', 'Windows', 'Other'];
 
 var LOCK_WAIT_MS = 20000;
 
+/*
+ * The pause switch (README, "Pausing the door"). While the script property PAUSED
+ * is "true", every request is answered before the Sheet or Drive is opened, so a
+ * paused door reads nothing and writes nothing. Set it back to "false" (or delete
+ * it) in Project Settings, Script Properties, and the door reopens on the next
+ * request, at the same URL, with no new deployment.
+ */
+var PAUSED_MESSAGE = 'Feedback is paused for now.';
+
+function isPaused() {
+  return PropertiesService.getScriptProperties().getProperty('PAUSED') === 'true';
+}
+
 
 /* ------------------------------------------------------------------ *
  * Entry points
@@ -51,6 +64,7 @@ var LOCK_WAIT_MS = 20000;
  * by a second, and the page refetches after every write anyway.
  */
 function doGet(e) {
+  if (isPaused()) return respond({ ok: false, error: PAUSED_MESSAGE });
   try {
     return respond({ ok: true, reports: listReports() });
   } catch (err) {
@@ -63,6 +77,7 @@ function doGet(e) {
  * so it is a plain string that we parse ourselves.
  */
 function doPost(e) {
+  if (isPaused()) return respond({ ok: false, error: PAUSED_MESSAGE });
   try {
     if (!e || !e.postData || !e.postData.contents) {
       return respond({ ok: false, error: 'Empty request.' });
